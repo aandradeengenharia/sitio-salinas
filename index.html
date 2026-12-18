@@ -285,5 +285,7 @@ leg=()=>{l0();if(on&&S.m=='ca'){$('#leg b').textContent='Do terreno à superfíc
 const dv0=dVia;dVia=i=>dv0(i).replace('<h3>Perfil da rua','<p><button class="vb" data-fly="'+i+'">▶ Percorrer a rua em 3D</button></p><h3>Perfil da rua');$('#pn').addEventListener('click',e=>{const b=e.target.closest('[data-fly]');if(b){if(!on)modo(1);voar(+b.dataset.fly)}},true);
 const z0=$('#zi').onclick,z1=$('#zo').onclick;$('#zi').onclick=()=>{if(!on)return z0();vai({d:Math.max(60,C.d/1.5)},300)};$('#zo').onclick=()=>{if(!on)return z1();vai({d:Math.min(3200,C.d*1.5)},300)};$('#zr').onclick=()=>tudo();
 function modo(m){if(!m)sai();on=m;usr=1;document.body.classList.toggle('d3',!!m);marca();leg();if(m){pinos();suja=1;requestAnimationFrame(quadro)}else{tudo2();t0()}}bt.onclick=e=>{if(e.target.dataset.m&&+e.target.dataset.m!=on)modo(+e.target.dataset.m)};
-window.T3={C,vai,voar,sai,get vo(){return vo},set:(o)=>{Object.assign(C,o);suja=1},pick:alvo,alt,get W(){return W}};modo(1);setTimeout(()=>{for(const k of['sf','sm']){const c=document.querySelector('[data-l='+k+']');if(c&&c.checked)c.click()}document.querySelector('[data-p="0"]')?.click()},0)})();
-</script></body></html>
+window.T3={C,vai,voar,sai,get vo(){return vo},set:(o)=>{Object.assign(C,o);suja=1},pick:alvo,alt,get W(){return W}};modo(1);setTimeout(()=>{for(const k of['sf']){const c=document.querySelector('[data-l='+k+']');if(c&&c.checked)c.click()}document.querySelector('[data-p="0"]')?.click()},0)})();
+</script><script>(()=>{const st={d:1,t:0};let cur=null;const c=()=>document.querySelector('[data-l=sm]');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;setTimeout(()=>{const p=b.dataset.p,k=p=='3'?'d':(['4','5','1'].includes(p)?'t':null);cur=k;if(!k)return;const x=c();if(x&&x.checked!=!!st[k])x.click()},0)});
+document.addEventListener('change',e=>{if(e.target.matches('[data-l=sm]')&&cur)st[cur]=e.target.checked?1:0})})();</script></body></html>
